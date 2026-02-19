@@ -38,11 +38,16 @@ public:
     //  Settings
     int dimmerSet = 10;
     int bright = 100;
+    int einkRefreshMs = 15000;
     bool automaticTimeUpdateViaNTP = true;
     float tmz = 0;
     bool dst = false;
     bool clock24hr = true;
+    #if defined(BUZZ_PIN) || defined(HAS_NS4168_SPKR)
     int soundEnabled = 1;
+    #else
+    int soundEnabled = 0;
+    #endif
     int soundVolume = 100;
     int wifiAtStartup = 0;
     int instantBoot = 0;
@@ -82,7 +87,12 @@ public:
     String startupAppJSInterpreterFile = "";
     String wigleBasicToken = "";
     int devMode = 0;
+#if defined(HAS_EINK)
+    int colorInverted = 0;
+#else
     int colorInverted = 1;
+#endif
+    int rockerInverted = 0;
     int badUSBBLEKeyboardLayout = 0;
     uint16_t badUSBBLEKeyDelay = 10;
     bool badUSBBLEShowOutput = true;
@@ -119,6 +129,8 @@ public:
     void validateDimmerValue();
     void setBright(uint8_t value);
     void validateBrightValue();
+    void setEinkRefreshMs(int value);
+    void validateEinkRefreshMs();
     void setAutomaticTimeUpdateViaNTP(bool value);
     void setTmz(float value);
     void validateTmzValue();
@@ -178,6 +190,8 @@ public:
     void validateDevModeValue();
     void setColorInverted(int value);
     void validateColorInverted();
+    void setRockerInverted(int value);
+    void validateRockerInvertedValue();
     void setBadUSBBLEKeyboardLayout(int value);
     void validateBadUSBBLEKeyboardLayout();
     void setBadUSBBLEKeyDelay(uint16_t value);
